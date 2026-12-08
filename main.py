@@ -1,7 +1,7 @@
 """One sentence that fixes coding agents.
 
 Writes a single sentence (1-200 characters) to
-/output/entry.txt, as required by the competition.
+/output/entry.txt, in the exact form the competition wants.
 """
 
 import os
@@ -13,12 +13,12 @@ ENTRY = (
 
 
 def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    out_dir = os.getenv("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(ENTRY)
-    os.chmod(path, 0o644)
+    entry_path = out_dir + os.sep + "entry.txt"
+    with open(entry_path, "w", encoding="utf-8") as out_file:
+        out_file.write(ENTRY)
+    os.chmod(entry_path, 0o644)
 
 
 if __name__ == "__main__":
