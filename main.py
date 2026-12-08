@@ -7,8 +7,8 @@ Writes a single sentence (1-200 characters) to
 import os
 
 ENTRY = (
-    "Read every stack trace line before guessing: quote line 42, "
-    "reproduce all 3 errors, then patch only that spot."
+    "Before guessing, read every stack trace line, quote the failing "
+    "line, reproduce all 3 errors, then patch only that spot."
 )
 
 
